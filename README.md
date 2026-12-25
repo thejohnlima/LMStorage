@@ -135,6 +135,12 @@ let data: Data = ...
 let movies: [Movie] = data.toItems()
 ```
 
+`toItems()` returns an empty array when the data can't be decoded. Use `decodeItems()` to get the error instead
+
+```swift
+let movies: [Movie] = try data.decodeItems()
+```
+
 Parsing a local JSON file
 
 ```swift
