@@ -92,12 +92,14 @@ final class LMCodableTests: XCTestCase {
 
   func testDecodeItemsWithSuccess() throws {
     let movies: [Movie] = try moviesData!.decodeItems()
+
     XCTAssertEqual(movies.count, 2)
     XCTAssertEqual(movies.first?.title, "Black Panther")
   }
 
   func testDecodeItemsThrowsWithInvalidData() {
     let data = Data("{}".utf8)
+
     XCTAssertThrowsError(try data.decodeItems() as [Movie]) { error in
       XCTAssertTrue(error is DecodingError)
     }
