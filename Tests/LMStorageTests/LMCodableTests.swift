@@ -33,7 +33,9 @@ final class LMCodableTests: XCTestCase {
     static let allTests = [
     ("testSuccessItemLocalParse", testSuccessItemLocalParse),
     ("testSuccessItemsLocalParse", testSuccessItemsLocalParse),
-    ("testParseArrayWithSuccess", testParseArrayWithSuccess)
+    ("testParseArrayWithSuccess", testParseArrayWithSuccess),
+    ("testDecodeItemsWithSuccess", testDecodeItemsWithSuccess),
+    ("testDecodeItemsThrowsWithInvalidData", testDecodeItemsThrowsWithInvalidData)
   ]
 
   // MARK: - Overrides
@@ -86,5 +88,20 @@ final class LMCodableTests: XCTestCase {
     XCTAssertEqual(movies.count, 2)
     XCTAssertEqual(movies.first?.title, "Black Panther")
     XCTAssertEqual(movies.last?.title, "Iron Man")
+  }
+
+  func testDecodeItemsWithSuccess() throws {
+    let movies: [Movie] = try moviesData!.decodeItems()
+
+    XCTAssertEqual(movies.count, 2)
+    XCTAssertEqual(movies.first?.title, "Black Panther")
+  }
+
+  func testDecodeItemsThrowsWithInvalidData() {
+    let data = Data("{}".utf8)
+
+    XCTAssertThrowsError(try data.decodeItems() as [Movie]) { error in
+      XCTAssertTrue(error is DecodingError)
+    }
   }
 }

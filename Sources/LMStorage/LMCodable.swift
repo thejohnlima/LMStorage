@@ -158,4 +158,13 @@ extension Data {
             return []
         }
     }
+
+    /// Parse array of items, throwing when the data can't be decoded.
+    ///
+    /// Use it instead of `toItems()` to tell a decoding error from an empty array.
+    /// - Returns: Array of Objects
+    /// - Throws: The `DecodingError` from `JSONDecoder`
+    public func decodeItems<T: Decodable>() throws -> [T] {
+        try JSONDecoder().decode([T].self, from: self)
+    }
 }
